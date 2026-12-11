@@ -1,0 +1,20 @@
+{
+    "selected_model": "Extra Trees",
+    "model_comparison": {
+        "Random Forest": {
+            "MAE": 78330.37,
+            "RMSE": 148232.82,
+            "R2": 0.9314
+        },
+        "Extra Trees": {
+            "MAE": 78045.22,
+            "RMSE": 152330.12,
+            "R2": 0.9276
+        }
+    },
+    "error_margin_90": 153932.73,
+    "dataset_rows": 6923,
+    "training_rows": 5538,
+    "testing_rows": 1385,
+    "target": "selling_price (INR)"
+}
