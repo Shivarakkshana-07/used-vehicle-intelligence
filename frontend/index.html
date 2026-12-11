@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>AutoLens | Used Vehicle Intelligence</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="app-body">
+  <aside class="sidebar">
+    <a class="brand" href="#" aria-label="AutoLens home">
+      <span class="brand-mark">A</span><span>AutoLens<small>VEHICLE INTELLIGENCE</small></span>
+    </a>
+    <div class="side-label">WORKSPACE</div>
+    <nav class="side-nav" aria-label="Main navigation">
+      <button class="nav-item active" data-page="dashboard"><span class="nav-icon">▦</span>Dashboard</button>
+      <button class="nav-item" data-page="predict"><span class="nav-icon">⌁</span>Price Prediction</button>
+      <button class="nav-item" data-page="market"><span class="nav-icon">▥</span>Market Insights</button>
+      <button class="nav-item" data-page="model"><span class="nav-icon">◫</span>Model Performance</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="api-card"><span class="live-dot" id="healthDot"></span><div><b id="healthText">Connecting…</b><small>Backend status</small></div></div>
+      <div class="side-foot">SMART USED VEHICLE ANALYSIS<br>Machine learning · Market data</div>
+    </div>
+  </aside>
+
+  <div class="app-main">
+    <header class="topbar">
+      <div><span class="top-kicker">USED VEHICLE INTELLIGENCE</span><h1 id="pageTitle">Dashboard</h1></div>
+      <div class="top-status"><span class="live-dot" id="healthDotTop"></span><span id="topStatusText">Checking API</span></div>
+    </header>
+
+    <main class="content">
+      <section class="page active" id="page-dashboard">
+        <div class="welcome-banner">
+          <div><p class="eyebrow">DATA-DRIVEN VEHICLE VALUATION</p><h2>Make your next vehicle decision<br><span>with better insight.</span></h2><p>Explore resale trends, estimate vehicle value and understand the model behind every prediction.</p><button class="banner-button" data-go="predict">Start price prediction <span>→</span></button></div>
+          <div class="banner-graphic"><div class="banner-ring ring-a"></div><div class="banner-ring ring-b"></div><div class="banner-car">AUTO<br><b>INSIGHT</b></div><span class="float-tag tag-a">ML VALUATION</span><span class="float-tag tag-b">LIVE MARKET DATA</span></div>
+        </div>
+        <div class="section-heading"><div><p class="eyebrow">MARKET SNAPSHOT</p><h2>At a glance</h2></div><span class="muted" id="dataStatus">Loading live data…</span></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span>Total listings</span><strong id="totalListings">—</strong><small>Records in dataset</small></article>
+          <article class="stat-card"><span>Average listed price</span><strong id="averagePrice">—</strong><small>Across all listings</small></article>
+          <article class="stat-card"><span>Median listed price</span><strong id="medianPrice">—</strong><small>Middle listing value</small></article>
+          <article class="stat-card"><span>Average distance</span><strong id="averageKm">—</strong><small>Kilometres driven</small></article>
+        </div>
+        <div class="quick-grid">
+          <button class="quick-card" data-go="predict"><span class="quick-icon">₹</span><b>Estimate resale price</b><small>Enter vehicle specifications to get an ML-based valuation.</small><span class="quick-arrow">Open prediction →</span></button>
+          <button class="quick-card" data-go="market"><span class="quick-icon">▥</span><b>Explore market insights</b><small>Compare prices across brands, fuel types and vehicle age.</small><span class="quick-arrow">View market →</span></button>
+          <button class="quick-card" data-go="model"><span class="quick-icon">◫</span><b>Review model performance</b><small>Understand evaluation metrics and model comparison.</small><span class="quick-arrow">View metrics →</span></button>
+        </div>
+      </section>
+
+      <section class="page" id="page-predict">
+        <div class="page-intro"><p class="eyebrow">MACHINE LEARNING VALUATION</p><h2>Vehicle price prediction</h2><p>Enter the vehicle specifications to estimate its resale value using the trained Extra Trees model.</p></div>
+        <div class="prediction-layout">
+          <form class="panel prediction-form" id="predictionForm">
+            <div class="form-section-title">Vehicle specifications</div>
+            <div class="form-grid">
+              <label>Brand<input name="brand" placeholder="e.g. maruti" required></label>
+              <label>Manufacturing year<input name="year" type="number" min="1980" max="2026" value="2019" required></label>
+              <label>Kilometres driven<input name="km_driven" type="number" min="0" value="45000" required></label>
+              <label>Fuel type<select name="fuel" required><option>Petrol</option><option>Diesel</option><option>CNG</option><option>LPG</option></select></label>
+              <label>Seller type<select name="seller_type" required><option>Individual</option><option>Dealer</option><option>Trustmark Dealer</option></select></label>
+              <label>Transmission<select name="transmission" required><option>Manual</option><option>Automatic</option></select></label>
+              <label>Ownership<select name="owner" required><option>First Owner</option><option>Second Owner</option><option>Third Owner</option><option>Fourth &amp; Above Owner</option><option>Test Drive Car</option></select></label>
+              <label>Mileage (km/l)<input name="mileage" type="number" min="1" step="0.1" value="21" required></label>
+              <label>Engine (CC)<input name="engine" type="number" min="1" step="1" value="1197" required></label>
+              <label>Maximum power (bhp)<input name="max_power" type="number" min="1" step="0.1" value="83" required></label>
+              <label>Seats<input name="seats" type="number" min="1" max="15" value="5" required></label>
+            </div>
+            <button class="button" id="predictButton" type="submit">Calculate estimated price <span>→</span></button>
+            <p class="form-note">The estimate is an ML-based indication, not a guaranteed sale price.</p>
+            <p class="error" id="predictionError" role="alert"></p>
+          </form>
+          <div class="panel result-panel" id="predictionResult">
+            <div class="result-placeholder"><div class="result-icon">₹</div><p class="eyebrow">YOUR VALUATION</p><h3>Your estimate will appear here</h3><p>Complete the vehicle details and select Calculate estimated price.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-market">
+        <div class="page-intro"><p class="eyebrow">MARKET INTELLIGENCE</p><h2>Explore the used vehicle market</h2><p>Compare average listing prices across vehicle categories using live dataset summaries.</p></div>
+        <div class="charts-grid">
+          <article class="panel chart-card"><div class="chart-title"><h3>Average price by brand</h3><span>Top brands</span></div><div id="brandChart" class="bars"><p class="muted">Loading…</p></div></article>
+          <article class="panel chart-card"><div class="chart-title"><h3>Average price by fuel</h3><span>Fuel comparison</span></div><div id="fuelChart" class="bars"><p class="muted">Loading…</p></div></article>
+          <article class="panel chart-card"><div class="chart-title"><h3>Average price by transmission</h3><span>Transmission</span></div><div id="transmissionChart" class="bars"><p class="muted">Loading…</p></div></article>
+          <article class="panel chart-card"><div class="chart-title"><h3>Average price by distance</h3><span>Kilometres driven</span></div><div id="distanceChart" class="bars"><p class="muted">Loading…</p></div></article>
+          <article class="panel chart-card wide"><div class="chart-title"><h3>Vehicle age and average price</h3><span>Age trend</span></div><div id="ageChart" class="age-chart"><p class="muted">Loading…</p></div></article>
+        </div>
+      </section>
+
+      <section class="page" id="page-model">
+        <div class="page-intro"><p class="eyebrow">MODEL EVALUATION</p><h2>Understand model performance</h2><p>Evaluation metrics are calculated on the held-out test dataset. Lower error values generally indicate closer predictions.</p></div>
+        <div class="metrics-layout">
+          <div class="stats-grid metric-stats">
+            <article class="stat-card"><span>Mean Absolute Error</span><strong id="mae">—</strong><small>Average absolute prediction error</small></article>
+            <article class="stat-card"><span>Root Mean Squared Error</span><strong id="rmse">—</strong><small>Penalises larger errors more</small></article>
+            <article class="stat-card"><span>R² score</span><strong id="r2">—</strong><small>Variance explained on test data</small></article>
+            <article class="stat-card"><span>Test records</span><strong id="testRecords">—</strong><small id="trainRecords">Training records: —</small></article>
+          </div>
+          <article class="panel comparison"><h3>Model comparison</h3><div id="modelComparison"><p class="muted">Loading model metrics…</p></div><p class="form-note">R² is not prediction accuracy. Model results are dataset-dependent.</p></article>
+        </div>
+        <div class="note-panel"><b>About the evaluation</b><p>MAE expresses the average absolute error in rupees. RMSE gives greater weight to larger errors. R² indicates the proportion of variance explained by the model on the test set; it should not be interpreted as classification accuracy.</p></div>
+      </section>
+      <footer><span>AutoLens · Used Vehicle Intelligence</span><span>Machine-learning estimate · Verify vehicle condition before purchase</span></footer>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
